@@ -1,0 +1,32 @@
+[project]
+name = "kibito-scribe-api"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [{ name = "Lucas Amorim", email = "lucas.ala1999@gmail.com" }]
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.165.0",
+    "kibito-scribe-agent",
+    "langchain>=1.5.2",
+    "langchain-google-genai>=4.5.4",
+    "langgraph>=1.2.25",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "sse-starlette>=3.7.1",
+    "uvicorn>=0.55.0",
+]
+
+[project.scripts]
+kibito-scribe-api = "kibito_scribe_api:main"
+dev = "kibito_scribe_api.main:dev"
+
+[build-system]
+requires = ["uv_build>=0.12.21,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+namespace = true
+
+[tool.uv.sources]
+kibito-scribe-agent = { path = "../kibito-scribe-agent", editable = true }
